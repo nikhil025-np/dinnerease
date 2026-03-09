@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DinnerEase – Your tired brain deserves a break</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream: #FDF8F3;
+      --warm: #F5EDE0;
+      --orange: #E8631A;
+      --orange-light: #F5894A;
+      --brown: #3D1F0A;
+      --brown-mid: #7A4419;
+      --green: #2D6A4F;
+      --gray: #8B7355;
+      --white: #FFFFFF;
+      --shadow: 0 4px 24px rgba(61,31,10,0.10);
+      --shadow-lg: 0 12px 48px rgba(61,31,10,0.16);
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: #E8DDD0;
+      color: var(--brown);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 420px;
+      min-height: 100vh;
+      background: var(--cream);
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* ── Header ── */
+    .header {
+      background: var(--brown);
+      padding: 18px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      color: var(--cream);
+    }
+    .logo span { color: var(--orange-light); }
+
+    .xp-badge {
+      background: var(--orange);
+      color: white;
+      border-radius: 20px;
+      padding: 6px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.15s;
+      border: none;
+      font-family: 'DM Sans', sans-serif;
+    }
+    .xp-badge:hover { transform: scale(1.05); }
+
+    /* ── Screens ── */
+    .screen {
+      padding: 24px;
+      animation: fadeUp 0.35s ease;
+      display: none;
+    }
+    .screen.active { display: block; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── Hero ── */
+    .hero {
+      background: linear-gradient(145deg, var(--brown) 0%, var(--brown-mid) 100%);
+      border-radius: 24px;
+      padding: 36px 28px;
+      margin-bottom: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::after {
+      content: '🍳';
+      position: absolute;
+      right: 16px; top: 16px;
+      font-size: 72px;
+      opacity: 0.12;
+      pointer-events: none;
+    }
+    .hero-tag {
+      background: var(--orange);
+      color: white;
+      border-radius: 20px;
+      padding: 4px 12px;
+      font-size: 11px;
+      font-weight: 700;
+      display: inline-block;
+      margin-bottom: 14px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 30px;
+      color: var(--cream);
+      line-height: 1.2;
+      margin-bottom: 12px;
+    }
+    .hero p {
+      color: rgba(253,248,243,0.68);
+      font-size: 14px;
+      line-height: 1.65;
+      margin-bottom: 28px;
+    }
+
+    /* ── Buttons ── */
+    .btn {
+      width: 100%;
+      padding: 15px;
+      border-radius: 14px;
+      border: none;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-primary { background: var(--orange); color: white; }
+    .btn-primary:hover { background: var(--orange-light); transform: translateY(-1px); box-shadow: var(--shadow); }
+    .btn-secondary { background: var(--warm); color: var(--brown); margin-top: 10px; }
+    .btn-secondary:hover { background: #E8DDD0; }
+    .btn-sm {
+      padding: 8px 16px;
+      border-radius: 10px;
+      border: none;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      background: var(--orange);
+      color: white;
+      transition: opacity 0.15s;
+      font-family: 'DM Sans', sans-serif;
+    }
+    .btn-sm:hover { opacity: 0.85; }
+    .btn-sm-outline {
+      padding: 7px 12px;
+      border-radius: 10px;
+      border: 2px solid #D0C4B4;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: default;
+      background: transparent;
+      color: var(--gray);
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    /* ── Feature list ── */
+    .feature-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: white;
+      border-radius: 14px;
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 10px;
+    }
+    .feature-icon { font-size: 22px; width: 32px; text-align: center; }
+    .feature-text { font-size: 14px; font-weight: 600; }
+    .feature-sub { font-size: 12px; color: var(--gray); }
+
+    /* ── Progress bar ── */
+    .progress-wrap {
+      background: var(--warm);
+      border-radius: 10px;
+      height: 6px;
+      margin-bottom: 28px;
+    }
+    .progress-bar {
+      background: var(--orange);
+      border-radius: 10px;
+      height: 100%;
+      transition: width 0.35s ease;
+    }
+
+    /* ── Setup headings ── */
+    .setup-h { font-family: 'Playfair Display', serif; font-size: 24px; margin-bottom: 6px; }
+    .setup-sub { color: var(--gray); font-size: 14px; margin-bottom: 24px; }
+    .form-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--gray);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    /* ── Option grid ── */
+    .option-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 24px; }
+    .option-btn {
+      background: white;
+      border: 2px solid #E8DDD0;
+      border-radius: 14px;
+      padding: 16px 12px;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.18s;
+      font-family: 'DM Sans', sans-serif;
+    }
+    .option-btn:hover { border-color: var(--orange-light); }
+    .option-btn.selected { border-color: var(--orange); background: #FFF3EB; }
+    .opt-icon { font-size: 26px; display: block; margin-bottom: 5px; }
+    .opt-label { font-size: 13px; font-weight: 700; color: var(--brown); display: block; }
+    .opt-sub { font-size: 11px; color: var(--gray); display: block; margin-top: 2px; }
+
+    /* ── Ingredient grid ── */
+    .ing-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 16px; }
+    .ing-btn {
+      background: white;
+      border: 2px solid #E8DDD0;
+      border-radius: 12px;
+      padding: 12px 10px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.18s;
+      font-family: 'DM Sans', sans-serif;
+    }
+    .ing-btn:hover { border-color: var(--orange-light); }
+    .ing-btn.selected { border-color: var(--green); background: #F0FAF5; }
+    .ing-emoji { font-size: 20px; }
+    .ing-name { font-size: 13px; font-weight: 500; color: var(--brown); }
+    .ing-count { font-size: 13px; color: var(--green); font-weight: 700; margin-bottom: 16px; min-height: 20px; }
+
+    /* ── Meal card ── */
+    .meal-card {
+      background: white;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      margin-bottom: 20px;
+    }
+    .meal-image {
+      height: 190px;
+      background: linear-gradient(135deg, var(--warm) 0%, #E8D5BC 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 80px;
+      position: relative;
+    }
+    .meal-diet-badge {
+      position: absolute;
+      top: 12px; left: 12px;
+      background: var(--brown);
+      color: var(--cream);
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .share-btn {
+      position: absolute;
+      top: 12px; right: 12px;
+      background: white;
+      border: none;
+      border-radius: 50%;
+      width: 38px; height: 38px;
+      cursor: pointer;
+      font-size: 16px;
+      box-shadow: var(--shadow);
+      transition: transform 0.15s;
+    }
+    .share-btn:hover { transform: scale(1.1); }
+    .meal-body { padding: 20px; }
+    .meal-name { font-family: 'Playfair Display', serif; font-size: 24px; margin-bottom: 6px; }
+    .meal-meta { display: flex; gap: 14px; margin-bottom: 16px; }
+    .meal-tag { font-size: 13px; color: var(--gray); font-weight: 500; }
+    .ing-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+    .ing-tag {
+      background: var(--warm);
+      color: var(--brown-mid);
+      border-radius: 20px;
+      padding: 4px 12px;
+      font-size: 12px;
+      font-weight: 500;
+    }
+    .label-sm {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--gray);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 10px;
+    }
+    .steps-list { list-style: none; }
+    .step-item {
+      display: flex;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--warm);
+    }
+    .step-item:last-child { border-bottom: none; }
+    .step-num {
+      background: var(--orange);
+      color: white;
+      border-radius: 50%;
+      width: 24px; height: 24px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 12px; font-weight: 700;
+      flex-shrink: 0; margin-top: 1px;
+    }
+    .step-text { font-size: 14px; line-height: 1.6; }
+
+    /* ── Alternatives ── */
+    .alt-title { font-size: 13px; font-weight: 700; color: var(--gray); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 12px; }
+    .alt-row { display: flex; gap: 10px; }
+    .alt-card {
+      flex: 1;
+      background: white;
+      border-radius: 14px;
+      padding: 14px;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: all 0.18s;
+    }
+    .alt-card:hover { border-color: var(--orange); }
+    .alt-emoji { font-size: 28px; margin-bottom: 6px; }
+    .alt-name { font-size: 13px; font-weight: 600; margin-bottom: 3px; }
+    .alt-time { font-size: 12px; color: var(--gray); }
+
+    /* ── Week plan ── */
+    .day-card {
+      background: white;
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: all 0.18s;
+      margin-bottom: 10px;
+    }
+    .day-card:hover { border-color: var(--orange-light); }
+    .day-card.today { border-color: var(--orange); background: #FFF8F3; }
+    .day-pill {
+      background: var(--warm);
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--brown-mid);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      min-width: 44px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+    .day-card.today .day-pill { background: var(--orange); color: white; }
+    .day-meal-info { flex: 1; }
+    .day-meal-name { font-size: 15px; font-weight: 600; }
+    .day-meal-time { font-size: 12px; color: var(--gray); margin-top: 2px; }
+    .today-tag {
+      background: var(--orange);
+      color: white;
+      border-radius: 6px;
+      padding: 2px 8px;
+      font-size: 11px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    /* ── XP / Rewards ── */
+    .xp-card {
+      background: var(--brown);
+      border-radius: 20px;
+      padding: 24px;
+      color: var(--cream);
+      margin-bottom: 20px;
+    }
+    .xp-big { font-family: 'Playfair Display', serif; font-size: 52px; line-height: 1; }
+    .xp-label { font-size: 13px; opacity: 0.55; margin-bottom: 16px; }
+    .xp-stats { display: flex; gap: 28px; margin-bottom: 18px; }
+    .xp-stat-num { font-size: 20px; font-weight: 700; }
+    .xp-stat-lbl { font-size: 11px; opacity: 0.55; }
+    .xp-prog-wrap { background: rgba(255,255,255,0.15); border-radius: 10px; height: 8px; margin-bottom: 8px; }
+    .xp-prog-bar { background: var(--orange-light); border-radius: 10px; height: 100%; transition: width 0.5s ease; }
+    .xp-next-lbl { font-size: 12px; opacity: 0.55; }
+
+    .how-box {
+      background: var(--warm);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 20px;
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    .voucher-card {
+      background: white;
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: var(--shadow);
+      margin-bottom: 10px;
+    }
+    .v-icon { font-size: 28px; }
+    .v-name { font-size: 15px; font-weight: 600; }
+    .v-val { font-size: 13px; color: var(--green); font-weight: 600; }
+    .v-xp { margin-left: auto; font-size: 13px; color: var(--gray); flex-shrink: 0; }
+
+    /* ── Bottom nav ── */
+    .nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 420px;
+      background: white;
+      border-top: 1px solid #EFE5D8;
+      display: flex;
+      padding: 8px 0 18px;
+      z-index: 100;
+    }
+    .nav-item {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      cursor: pointer;
+      padding: 8px;
+      border: none;
+      background: none;
+      font-family: 'DM Sans', sans-serif;
+      transition: opacity 0.15s;
+    }
+    .nav-icon { font-size: 20px; }
+    .nav-lbl { font-size: 10px; font-weight: 600; color: var(--gray); }
+    .nav-item.active .nav-lbl { color: var(--orange); }
+    .nav-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--orange); }
+
+    /* ── Toast ── */
+    .toast {
+      position: fixed;
+      bottom: 86px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--brown);
+      color: var(--cream);
+      padding: 12px 24px;
+      border-radius: 30px;
+      font-size: 14px;
+      font-weight: 500;
+      box-shadow: var(--shadow-lg);
+      z-index: 999;
+      white-space: nowrap;
+      animation: toastIn 0.3s ease;
+      pointer-events: none;
+    }
+    @keyframes toastIn {
+      from { opacity:0; transform: translateX(-50%) translateY(8px); }
+      to   { opacity:1; transform: translateX(-50%) translateY(0); }
+    }
+
+    /* ── Utilities ── */
+    .spacer { height: 88px; }
+    .section-title { font-family: 'Playfair Display', serif; font-size: 22px; margin-bottom: 4px; }
+    .section-sub { color: var(--gray); font-size: 14px; margin-bottom: 20px; }
+    .change-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--warm);
+      border: none;
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--brown-mid);
+      cursor: pointer;
+      margin-bottom: 16px;
+      transition: background 0.15s;
+      font-family: 'DM Sans', sans-serif;
+    }
+    .change-btn:hover { background: #E8DDD0; }
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: transparent;
+      border: none;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--brown-mid);
+      cursor: pointer;
+      padding: 0;
+      margin-bottom: 20px;
+      font-family: 'DM Sans', sans-serif;
+    }
+    .loading-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px;
+      gap: 14px;
+    }
+    .spinner {
+      width: 36px; height: 36px;
+      border: 3px solid var(--warm);
+      border-top-color: var(--orange);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .loading-txt { color: var(--gray); font-size: 14px; }
+    .step-indicator {
+      font-size: 13px;
+      color: rgba(253,248,243,0.5);
+    }
+  </style>
+</head>
+<body>
+<div class="app" id="app">
+
+  <!-- ── LANDING ─────────────────────────────────────────── -->
+  <div id="screen-landing" class="screen active">
+    <div class="header">
+      <div class="logo">Dinner<span>Ease</span></div>
+    </div>
+    <div style="padding:24px;">
+      <div class="hero">
+        <div class="hero-tag">AI Powered</div>
+        <h1>Your tired brain deserves a break.</h1>
+        <p>No planning. No thinking. Just simple dinner suggestions based on what you already have at home.</p>
+        <button class="btn btn-primary" onclick="goTo('setup')">Let's Get Started →</button>
+      </div>
+      <div class="feature-item"><div class="feature-icon">⏱️</div><div><div class="feature-text">30-second Sunday setup</div><div class="feature-sub">Set once, eat all week</div></div></div>
+      <div class="feature-item"><div class="feature-icon">🧠</div><div><div class="feature-text">Zero daily decisions</div><div class="feature-sub">Open app, see meal, cook</div></div></div>
+      <div class="feature-item"><div class="feature-icon">📍</div><div><div class="feature-text">Local ingredients only</div><div class="feature-sub">No exotic items, no special trips</div></div></div>
+      <div class="feature-item"><div class="feature-icon">🎁</div><div><div class="feature-text">Earn XP & vouchers</div><div class="feature-sub">Share meals, get Swiggy rewards</div></div></div>
+    </div>
+  </div>
+
+  <!-- ── SETUP ──────────────────────────────────────────── -->
+  <div id="screen-setup" class="screen">
+    <div class="header">
+      <div class="logo">Dinner<span>Ease</span></div>
+      <span class="step-indicator" id="step-label">Step 1 of 3</span>
+    </div>
+    <div style="padding:24px;">
+      <div class="progress-wrap"><div class="progress-bar" id="setup-progress" style="width:33%"></div></div>
+
+      <!-- Step 1: Skill -->
+      <div id="step-1">
+        <div class="setup-h">What's your cooking level?</div>
+        <div class="setup-sub">We'll match meals to your skill — no pressure.</div>
+        <div class="option-grid">
+          <div class="option-btn" onclick="selectOpt('skill','beginner',this)"><span class="opt-icon">🥚</span><span class="opt-label">Beginner</span><span class="opt-sub">2–3 simple dishes</span></div>
+          <div class="option-btn" onclick="selectOpt('skill','intermediate',this)"><span class="opt-icon">🍳</span><span class="opt-label">Intermediate</span><span class="opt-sub">Can follow recipes</span></div>
+          <div class="option-btn" onclick="selectOpt('skill','experienced',this)"><span class="opt-icon">👨‍🍳</span><span class="opt-label">Experienced</span><span class="opt-sub">Comfortable cooking</span></div>
+          <div class="option-btn" onclick="selectOpt('skill','timepressed',this)"><span class="opt-icon">⏰</span><span class="opt-label">Time-Pressed</span><span class="opt-sub">15–20 min max</span></div>
+        </div>
+        <button class="btn btn-primary" onclick="nextStep(2)">Continue →</button>
+      </div>
+
+      <!-- Step 2: Diet -->
+      <div id="step-2" style="display:none">
+        <div class="setup-h">Diet preference?</div>
+        <div class="setup-sub">We'll only show meals that match what you eat.</div>
+        <div class="option-grid">
+          <div class="option-btn" onclick="selectOpt('diet','veg',this)"><span class="opt-icon">🌿</span><span class="opt-label">Vegetarian</span><span class="opt-sub">Plant-based meals</span></div>
+          <div class="option-btn" onclick="selectOpt('diet','non-veg',this)"><span class="opt-icon">🍖</span><span class="opt-label">Non-Veg</span><span class="opt-sub">Includes eggs & meat</span></div>
+          <div class="option-btn" onclick="selectOpt('diet','both',this)" style="grid-column:span 2"><span class="opt-icon">🥗</span><span class="opt-label">Both</span><span class="opt-sub">Show me everything</span></div>
+        </div>
+        <button class="btn btn-primary" onclick="nextStep(3)">Continue →</button>
+        <button class="btn btn-secondary" onclick="nextStep(1)">← Back</button>
+      </div>
+
+      <!-- Step 3: Ingredients -->
+      <div id="step-3" style="display:none">
+        <div class="setup-h">What's in your kitchen?</div>
+        <div class="setup-sub">Tap everything you have right now. Takes 30 seconds.</div>
+        <div class="ing-grid" id="ing-grid"></div>
+        <div class="ing-count" id="ing-count"></div>
+        <button class="btn btn-primary" onclick="generatePlan()">Generate My Meal Plan 🍽️</button>
+        <button class="btn btn-secondary" onclick="nextStep(2)">← Back</button>
+      </div>
+
+      <!-- Loading -->
+      <div id="step-loading" style="display:none">
+        <div class="loading-wrap">
+          <div class="spinner"></div>
+          <div class="loading-txt">Building your meal plan...</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── HOME (Today) ───────────────────────────────────── -->
+  <div id="screen-home" class="screen">
+    <div class="header">
+      <div class="logo">Dinner<span>Ease</span></div>
+      <button class="xp-badge" id="xp-display" onclick="switchTab('rewards')">⭐ 0 XP</button>
+    </div>
+    <div style="padding:24px;" id="home-content">
+      <!-- injected by JS -->
+    </div>
+  </div>
+
+  <!-- ── MEAL DETAIL ─────────────────────────────────────── -->
+  <div id="screen-detail" class="screen">
+    <div class="header">
+      <div class="logo">Dinner<span>Ease</span></div>
+      <button class="xp-badge" id="xp-display-2" onclick="switchTab('rewards')">⭐ 0 XP</button>
+    </div>
+    <div style="padding:24px;" id="detail-content"></div>
+  </div>
+
+  <!-- ── WEEK ───────────────────────────────────────────── -->
+  <div id="screen-week" class="screen">
+    <div class="header">
+      <div class="logo">Dinner<span>Ease</span></div>
+      <button class="xp-badge" id="xp-display-3" onclick="switchTab('rewards')">⭐ 0 XP</button>
+    </div>
+    <div style="padding:24px;">
+      <div class="section-title">This Week's Plan</div>
+      <div class="section-sub">Set on Sunday, cooked all week.</div>
+      <div id="week-grid"></div>
+      <div class="spacer"></div>
+    </div>
+  </div>
+
+  <!-- ── REWARDS ────────────────────────────────────────── -->
+  <div id="screen-rewards" class="screen">
+    <div class="header">
+      <div class="logo">Dinner<span>Ease</span></div>
+      <button class="xp-badge" id="xp-display-4" onclick="switchTab('rewards')">⭐ 0 XP</button>
+    </div>
+    <div style="padding:24px;" id="rewards-content">
+      <!-- injected by JS -->
+    </div>
+  </div>
+
+  <!-- ── NAV ────────────────────────────────────────────── -->
+  <nav class="nav" id="main-nav" style="display:none">
+    <button class="nav-item active" id="nav-today" onclick="switchTab('today')">
+      <span class="nav-icon">🍽️</span>
+      <span class="nav-lbl">Today</span>
+      <div class="nav-dot"></div>
+    </button>
+    <button class="nav-item" id="nav-week" onclick="switchTab('week')">
+      <span class="nav-icon">📅</span>
+      <span class="nav-lbl">This Week</span>
+    </button>
+    <button class="nav-item" id="nav-rewards" onclick="switchTab('rewards')">
+      <span class="nav-icon">⭐</span>
+      <span class="nav-lbl">Rewards</span>
+    </button>
+  </nav>
+
+  <!-- ── TOAST ──────────────────────────────────────────── -->
+  <div class="toast" id="toast" style="display:none"></div>
+
+</div>
+
+<script>
+// ─── State ────────────────────────────────────────────────────────────────
+const state = {
+  skill: null,
+  diet: null,
+  ingredients: [],
+  plan: [],
+  todayMeal: null,
+  alternatives: [],
+  xp: 0,
+  currentTab: 'today'
+};
+
+const DAYS = ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+const todayIdx = new Date().getDay() === 0 ? 6 : new Date().getDay() - 1;
+
+const INGREDIENTS = [
+  { name:'Eggs',    emoji:'🥚' },
+  { name:'Rice',    emoji:'🍚' },
+  { name:'Onions',  emoji:'🧅' },
+  { name:'Tomatoes',emoji:'🍅' },
+  { name:'Potatoes',emoji:'🥔' },
+  { name:'Bread',   emoji:'🍞' },
+  { name:'Spices',  emoji:'🌶️' },
+  { name:'Butter',  emoji:'🧈' },
+  { name:'Paneer',  emoji:'🧀' },
+  { name:'Dal',     emoji:'🫘' },
+];
+
+const MEALS = [
+  { id:1, name:'Masala Egg Rice',    emoji:'🍳', time:15, diet:'non-veg', cal:380, ingredients:['Eggs','Rice','Onions','Tomatoes','Spices'],       steps:['Boil rice until fluffy.','Scramble eggs with onions and tomatoes.','Mix rice with the egg masala.','Season with salt and spices. Serve hot.'] },
+  { id:2, name:'Dal Tadka & Rice',   emoji:'🥘', time:20, diet:'veg',     cal:420, ingredients:['Rice','Dal','Onions','Tomatoes','Spices'],          steps:['Cook rice separately.','Boil dal with turmeric until soft.','Prepare tadka: mustard seeds, curry leaves, onion, tomato.','Pour tadka over dal. Serve with rice.'] },
+  { id:3, name:'Bread Omelette',     emoji:'🫓', time:10, diet:'non-veg', cal:310, ingredients:['Eggs','Bread','Onions','Spices'],                   steps:['Beat 2 eggs with chopped onions and spices.','Cook omelette in butter on medium heat.','Place omelette between toasted bread slices.','Serve immediately while hot.'] },
+  { id:4, name:'Aloo Paratha',       emoji:'🫓', time:20, diet:'veg',     cal:350, ingredients:['Potatoes','Onions','Spices'],                       steps:['Boil and mash potatoes with spices and onions.','Roll dough into circles and stuff with filling.','Cook on tawa with butter until golden brown.','Serve with curd or pickle.'] },
+  { id:5, name:'Tomato Egg Curry',   emoji:'🍳', time:18, diet:'non-veg', cal:340, ingredients:['Eggs','Tomatoes','Onions','Spices'],                steps:['Hard boil eggs and peel.','Sauté onions until golden, add tomatoes.','Add spices and cook to a thick gravy.','Add halved eggs, simmer 5 mins.'] },
+  { id:6, name:'Paneer Bhurji',      emoji:'🧀', time:15, diet:'veg',     cal:390, ingredients:['Paneer','Onions','Tomatoes','Spices','Butter'],     steps:['Crumble paneer into small pieces.','Sauté onions, green chilli, tomatoes in butter.','Add spices and crumbled paneer.','Cook 5 mins. Garnish with coriander.'] },
+  { id:7, name:'Egg Fried Rice',     emoji:'🍚', time:15, diet:'non-veg', cal:360, ingredients:['Rice','Eggs','Onions','Spices'],                   steps:['Cook and cool rice (day-old works best).','Scramble eggs separately.','Stir fry onions on high heat, add rice.','Mix in eggs, season. Serve hot.'] },
+  { id:8, name:'Aloo Sabzi & Roti',  emoji:'🥔', time:18, diet:'veg',     cal:300, ingredients:['Potatoes','Onions','Tomatoes','Spices'],            steps:['Dice potatoes and boil for 5 mins.','Sauté onions and tomatoes with spices.','Add potatoes and cook until soft.','Serve with roti or bread.'] },
+];
+
+// ─── Navigation ───────────────────────────────────────────────────────────
+function goTo(screenId) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById('screen-' + screenId).classList.add('active');
+}
+
+function switchTab(tab) {
+  state.currentTab = tab;
+  document.querySelectorAll('.nav-item').forEach(n => {
+    n.classList.remove('active');
+    // remove dot
+    const dot = n.querySelector('.nav-dot');
+    if (dot) dot.remove();
+  });
+  const activeNav = document.getElementById('nav-' + tab);
+  if (activeNav) {
+    activeNav.classList.add('active');
+    const dot = document.createElement('div');
+    dot.className = 'nav-dot';
+    activeNav.appendChild(dot);
+  }
+
+  if (tab === 'today') { renderHome(); goTo('home'); }
+  else if (tab === 'week') { renderWeek(); goTo('week'); }
+  else if (tab === 'rewards') { renderRewards(); goTo('rewards'); }
+  syncXpBadges();
+}
+
+// ─── Setup Logic ──────────────────────────────────────────────────────────
+function selectOpt(type, value, el) {
+  const group = el.closest('.option-grid');
+  group.querySelectorAll('.option-btn').forEach(b => b.classList.remove('selected'));
+  el.classList.add('selected');
+  state[type] = value;
+}
+
+function nextStep(step) {
+  if (step === 2 && !state.skill)   { showToast('Please pick your skill level'); return; }
+  if (step === 3 && !state.diet)    { showToast('Please pick a diet preference'); return; }
+
+  for (let i = 1; i <= 3; i++) {
+    document.getElementById('step-' + i).style.display = 'none';
+  }
+  document.getElementById('step-loading').style.display = 'none';
+
+  document.getElementById('step-' + step).style.display = 'block';
+  document.getElementById('step-label').textContent = `Step ${step} of 3`;
+  document.getElementById('setup-progress').style.width = (step / 3 * 100) + '%';
+
+  if (step === 3) buildIngGrid();
+}
+
+function buildIngGrid() {
+  const grid = document.getElementById('ing-grid');
+  grid.innerHTML = INGREDIENTS.map(ing => `
+    <div class="ing-btn${state.ingredients.includes(ing.name) ? ' selected' : ''}" onclick="toggleIng('${ing.name}',this)">
+      <span class="ing-emoji">${ing.emoji}</span>
+      <span class="ing-name">${ing.name}</span>
+    </div>
+  `).join('');
+  updateIngCount();
+}
+
+function toggleIng(name, el) {
+  el.classList.toggle('selected');
+  if (state.ingredients.includes(name)) {
+    state.ingredients = state.ingredients.filter(i => i !== name);
+  } else {
+    state.ingredients.push(name);
+  }
+  updateIngCount();
+}
+
+function updateIngCount() {
+  const c = state.ingredients.length;
+  document.getElementById('ing-count').textContent = c > 0 ? `✓ ${c} item${c>1?'s':''} selected` : '';
+}
+
+function generatePlan() {
+  for (let i = 1; i <= 3; i++) document.getElementById('step-' + i).style.display = 'none';
+  document.getElementById('step-loading').style.display = 'block';
+
+  setTimeout(() => {
+    // Filter and score meals
+    let pool = MEALS.filter(m => state.diet === 'both' || m.diet === state.diet);
+    if (pool.length === 0) pool = MEALS;
+
+    // Score by ingredient match
+    const scored = pool.map(m => ({
+      ...m,
+      score: m.ingredients.filter(i => state.ingredients.includes(i)).length
+    })).sort((a, b) => b.score - a.score);
+
+    state.todayMeal = scored[0];
+    state.alternatives = scored.slice(1, 3);
+
+    // Build 7-day plan
+    state.plan = DAYS.map((day, i) => ({
+      day,
+      meal: scored[i % scored.length] || scored[0]
+    }));
+
+    document.getElementById('main-nav').style.display = 'flex';
+    switchTab('today');
+  }, 1400);
+}
+
+// ─── Render Home ──────────────────────────────────────────────────────────
+function renderHome() {
+  const m = state.todayMeal;
+  if (!m) return;
+
+  document.getElementById('home-content').innerHTML = `
+    <div style="font-size:12px;color:var(--gray);font-weight:700;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:4px;">Today's Dinner</div>
+    <div class="section-title">What to cook?</div>
+    <button class="change-btn" onclick="goTo('setup');document.getElementById('main-nav').style.display='none'">🛒 Change Ingredients</button>
+    ${mealCardHTML(m, true, true)}
+    ${state.alternatives.length ? `
+      <div style="margin-top:20px;">
+        <div class="alt-title">Don't feel like it? Try these</div>
+        <div class="alt-row">
+          ${state.alternatives.map(a => `
+            <div class="alt-card" onclick="showDetail(${a.id})">
+              <div class="alt-emoji">${a.emoji}</div>
+              <div class="alt-name">${a.name}</div>
+              <div class="alt-time">⏱️ ${a.time} mins</div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    ` : ''}
+    <div class="spacer"></div>
+  `;
+}
+
+// ─── Meal Card HTML ───────────────────────────────────────────────────────
+function mealCardHTML(m, showSteps, showShare) {
+  return `
+    <div class="meal-card">
+      <div class="meal-image">
+        <span style="font-size:80px;">${m.emoji}</span>
+        <span class="meal-diet-badge">${m.diet === 'veg' ? '🌿 Veg' : '🍖 Non-Veg'}</span>
+        ${showShare ? `<button class="share-btn" onclick="earnXP()" title="Share & earn XP">🔗</button>` : ''}
+      </div>
+      <div class="meal-body">
+        <div class="meal-name">${m.name}</div>
+        <div class="meal-meta">
+          <span class="meal-tag">⏱️ ${m.time} mins</span>
+          <span class="meal-tag">🔥 ${m.cal} cal</span>
+        </div>
+        <div class="label-sm">Ingredients</div>
+        <div class="ing-tags">${m.ingredients.map(i=>`<span class="ing-tag">${i}</span>`).join('')}</div>
+        ${showSteps ? `
+          <div class="label-sm">Steps</div>
+          <ul class="steps-list">
+            ${m.steps.map((s,i)=>`
+              <li class="step-item">
+                <span class="step-num">${i+1}</span>
+                <span class="step-text">${s}</span>
+              </li>
+            `).join('')}
+          </ul>
+        ` : ''}
+      </div>
+    </div>
+  `;
+}
+
+// ─── Meal Detail ──────────────────────────────────────────────────────────
+function showDetail(id) {
+  const meal = MEALS.find(m => m.id === id);
+  if (!meal) return;
+  document.getElementById('detail-content').innerHTML = `
+    <button class="back-btn" onclick="switchTab(state.currentTab)">← Back</button>
+    ${mealCardHTML(meal, true, true)}
+    <div class="spacer"></div>
+  `;
+  goTo('detail');
+}
+
+// ─── Week Render ──────────────────────────────────────────────────────────
+function renderWeek() {
+  document.getElementById('week-grid').innerHTML = state.plan.map((item, i) => `
+    <div class="day-card${i === todayIdx ? ' today' : ''}" onclick="showDetail(${item.meal.id})">
+      <div class="day-pill">${item.day.slice(0,3)}</div>
+      <div class="day-meal-info">
+        <div class="day-meal-name">${item.meal.name}</div>
+        <div class="day-meal-time">⏱️ ${item.meal.time} mins</div>
+      </div>
+      ${i === todayIdx ? '<span class="today-tag">Today</span>' : ''}
+    </div>
+  `).join('');
+}
+
+// ─── Rewards Render ───────────────────────────────────────────────────────
+function renderRewards() {
+  const xp = state.xp;
+  const prog = Math.min((xp % 100), 100);
+  const shared = Math.floor(xp / 10);
+  const claimed = Math.floor(xp / 100);
+
+  document.getElementById('rewards-content').innerHTML = `
+    <div class="xp-card">
+      <div class="xp-big">${xp} XP</div>
+      <div class="xp-label">Total earned</div>
+      <div class="xp-stats">
+        <div><div class="xp-stat-num">${shared}</div><div class="xp-stat-lbl">Meals shared</div></div>
+        <div><div class="xp-stat-num">${claimed}</div><div class="xp-stat-lbl">Vouchers claimed</div></div>
+      </div>
+      <div class="xp-prog-wrap"><div class="xp-prog-bar" style="width:${prog}%"></div></div>
+      <div class="xp-next-lbl">${100 - prog} XP to next voucher</div>
+    </div>
+
+    <div class="label-sm" style="margin-bottom:10px;">How it works</div>
+    <div class="how-box">
+      🔗 Share a meal suggestion = <strong>+10 XP</strong><br>
+      🎁 Collect 100 XP to claim a voucher
+    </div>
+
+    <div class="label-sm" style="margin-bottom:12px;">Available Vouchers</div>
+    ${[
+      { icon:'🟠', name:'Swiggy Voucher', value:'₹50 off', cost:100 },
+      { icon:'🔴', name:'Zomato Voucher', value:'₹100 off', cost:200 },
+    ].map(v => `
+      <div class="voucher-card">
+        <div class="v-icon">${v.icon}</div>
+        <div>
+          <div class="v-name">${v.name}</div>
+          <div class="v-val">${v.value}</div>
+        </div>
+        <div class="v-xp">${v.cost} XP</div>
+        ${xp >= v.cost
+          ? `<button class="btn-sm" onclick="claimVoucher('${v.name}')">Claim</button>`
+          : `<button class="btn-sm-outline">Need ${v.cost - xp} more</button>`
+        }
+      </div>
+    `).join('')}
+    <div class="spacer"></div>
+  `;
+}
+
+// ─── XP ───────────────────────────────────────────────────────────────────
+function earnXP() {
+  state.xp += 10;
+  syncXpBadges();
+  showToast('🎉 +10 XP earned! Keep sharing!');
+}
+
+function claimVoucher(name) {
+  showToast('🎉 ' + name + ' claimed!');
+  renderRewards();
+}
+
+function syncXpBadges() {
+  ['xp-display','xp-display-2','xp-display-3','xp-display-4'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = '⭐ ' + state.xp + ' XP';
+  });
+}
+
+// ─── Toast ────────────────────────────────────────────────────────────────
+let toastTimer;
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.style.display = 'block';
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { t.style.display = 'none'; }, 2500);
+}
+</script>
+</body>
+</html>
